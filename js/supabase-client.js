@@ -305,7 +305,10 @@
         currentList.push(product);
       }
       localStorage.setItem(STORAGE_KEY_LOCAL_PRODUCTS, JSON.stringify(currentList));
-      this.invalidateCache('products');
+      this.setCache('products_all', currentList, 5 * 60 * 1000);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ay_cache_invalidated', { detail: { key: 'products' } }));
+      }
 
       // 2. Sync to Supabase
       try {
@@ -320,8 +323,9 @@
         if (!res.ok) {
           const errBody = await res.text();
           console.warn('Supabase saveProduct returned non-ok:', res.status, errBody);
-          return { success: true, localOnly: true, error: errBody };
+          return { success: true, localOnly: true, status: res.status, error: errBody };
         }
+        this.invalidateCache('products');
         return { success: true, cloudSynced: true };
       } catch (err) {
         console.warn('Supabase saveProduct error:', err.message);
@@ -334,7 +338,10 @@
       const currentList = await this.getProducts();
       const filtered = currentList.filter(p => p.id !== productId);
       localStorage.setItem(STORAGE_KEY_LOCAL_PRODUCTS, JSON.stringify(filtered));
-      this.invalidateCache('products');
+      this.setCache('products_all', filtered, 5 * 60 * 1000);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ay_cache_invalidated', { detail: { key: 'products' } }));
+      }
 
       // 2. Delete from Supabase
       try {
@@ -343,7 +350,11 @@
           method: 'DELETE',
           headers: this.getHeaders()
         });
-        return { success: res.ok };
+        if (res.ok) {
+          this.invalidateCache('products');
+          return { success: true, cloudSynced: true };
+        }
+        return { success: true, localOnly: true };
       } catch (err) {
         console.warn('Supabase deleteProduct error:', err.message);
         return { success: true, localOnly: true };
@@ -395,7 +406,10 @@
         currentList.push(category);
       }
       localStorage.setItem(STORAGE_KEY_LOCAL_CATEGORIES, JSON.stringify(currentList));
-      this.invalidateCache('categories');
+      this.setCache('categories_all', currentList, 15 * 60 * 1000);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ay_cache_invalidated', { detail: { key: 'categories' } }));
+      }
 
       try {
         const payload = this.normalizeCategoryToDb(category);
@@ -405,7 +419,11 @@
           headers: this.getHeaders({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
           body: JSON.stringify(payload)
         });
-        return { success: res.ok };
+        if (res.ok) {
+          this.invalidateCache('categories');
+          return { success: true, cloudSynced: true };
+        }
+        return { success: true, localOnly: true, status: res.status };
       } catch (err) {
         return { success: true, localOnly: true };
       }
@@ -415,12 +433,19 @@
       const currentList = await this.getCategories();
       const filtered = currentList.filter(c => c.id !== categoryId);
       localStorage.setItem(STORAGE_KEY_LOCAL_CATEGORIES, JSON.stringify(filtered));
-      this.invalidateCache('categories');
+      this.setCache('categories_all', filtered, 15 * 60 * 1000);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ay_cache_invalidated', { detail: { key: 'categories' } }));
+      }
 
       try {
         const endpoint = this.getRestEndpoint('categories', `id=eq.${encodeURIComponent(categoryId)}`);
         const res = await fetch(endpoint, { method: 'DELETE', headers: this.getHeaders() });
-        return { success: res.ok };
+        if (res.ok) {
+          this.invalidateCache('categories');
+          return { success: true, cloudSynced: true };
+        }
+        return { success: true, localOnly: true, status: res.status };
       } catch (err) {
         return { success: true, localOnly: true };
       }
@@ -471,8 +496,11 @@
       } catch (e) {}
       map[sectionId] = data;
       localStorage.setItem(STORAGE_KEY_LOCAL_CONTENT, JSON.stringify(map));
-      this.invalidateCache(`site_content_${sectionId}`);
-      this.invalidateCache('site_content_all');
+      this.setCache(`site_content_${sectionId}`, data, 15 * 60 * 1000);
+      this.setCache('site_content_all', map, 15 * 60 * 1000);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ay_cache_invalidated', { detail: { key: `site_content_${sectionId}` } }));
+      }
 
       try {
         const payload = { id: sectionId, section: sectionId, data: data, updated_at: new Date().toISOString() };
@@ -482,7 +510,12 @@
           headers: this.getHeaders({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
           body: JSON.stringify(payload)
         });
-        return { success: res.ok };
+        if (res.ok) {
+          this.invalidateCache(`site_content_${sectionId}`);
+          this.invalidateCache('site_content_all');
+          return { success: true, cloudSynced: true };
+        }
+        return { success: true, localOnly: true, status: res.status };
       } catch (err) {
         return { success: true, localOnly: true };
       }
@@ -602,12 +635,13 @@
         id: c.id,
         name: c.name,
         description: c.description || '',
+        icon: c.icon || '',
         image: c.image || '',
         displayOrder: c.display_order || 0,
         active: c.active !== false,
         featured: c.featured === true,
         seoTitle: c.seo_title || '',
-        seoDescription: c.seoDescription || ''
+        seoDescription: c.seo_description || c.seoDescription || ''
       };
     }
 

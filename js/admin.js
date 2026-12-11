@@ -739,10 +739,42 @@
 
   async function handleProductFormSubmit(e) {
     e.preventDefault();
-    const id = document.getElementById('prodId').value.trim();
-    const code = document.getElementById('prodCode').value.trim();
-    const name = document.getElementById('prodName').value.trim();
-    const category = document.getElementById('prodCategory').value;
+    const idInput = document.getElementById('prodId');
+    const codeInput = document.getElementById('prodCode');
+    const nameInput = document.getElementById('prodName');
+    const catInput = document.getElementById('prodCategory');
+
+    const id = idInput.value.trim();
+    const code = codeInput.value.trim();
+    const name = nameInput.value.trim();
+    const category = catInput.value;
+
+    // Explicit validation with automatic tab switching (prevents hidden-tab validation blocks)
+    if (!id) {
+      switchProductModalTab('info');
+      idInput.focus();
+      showToast('يرجى إدخال معرف الموديل الفريد (ID).', 'error');
+      return;
+    }
+    if (!code) {
+      switchProductModalTab('info');
+      codeInput.focus();
+      showToast('يرجى إدخال كود الموديل التجاري (Code).', 'error');
+      return;
+    }
+    if (!name) {
+      switchProductModalTab('info');
+      nameInput.focus();
+      showToast('يرجى إدخال اسم الموديل.', 'error');
+      return;
+    }
+    if (!category) {
+      switchProductModalTab('info');
+      catInput.focus();
+      showToast('يرجى اختيار القسم / التصنيف.', 'error');
+      return;
+    }
+
     const catObj = state.categories.find(c => c.id === category);
 
     const price = document.getElementById('prodPrice').value.trim();
@@ -794,17 +826,38 @@
       keywords: `${name}, ${code}, مصنع أولاد يحيى`
     };
 
-    showToast('جاري حفظ الموديل...', 'info');
-    const res = await window.AySupabase.saveProduct(product);
+    const submitBtn = document.querySelector('#productEditForm button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : 'حفظ الموديل';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري الحفظ...';
+    }
 
-    if (res.success) {
-      showToast('تم حفظ الموديل بنجاح!', 'success');
-      state.products = await window.AySupabase.getProducts();
-      renderOverview();
-      renderProductsTable();
-      closeModal('productEditModal');
-    } else {
-      showToast('تعذر حفظ الموديل: ' + (res.error || 'خطأ غير معروف'), 'error');
+    try {
+      showToast('جاري حفظ الموديل...', 'info');
+      const res = await window.AySupabase.saveProduct(product);
+
+      if (res && res.success) {
+        if (res.cloudSynced) {
+          showToast('تم حفظ الموديل ومزامنته مع السحابة بنجاح!', 'success');
+        } else {
+          showToast('تم حفظ التعديلات محلياً بنجاح! (لتزامن السحابة تأكد من إنشاء جداول Supabase)', 'success');
+        }
+        state.products = await window.AySupabase.getProducts();
+        renderOverview();
+        renderProductsTable();
+        closeModal('productEditModal');
+      } else {
+        showToast('تعذر حفظ الموديل: ' + ((res && res.error) || 'خطأ غير معروف'), 'error');
+      }
+    } catch (err) {
+      console.error('handleProductFormSubmit error:', err);
+      showToast('حدث خطأ أثناء الحفظ: ' + err.message, 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     }
   }
 
