@@ -29,6 +29,12 @@ export default async function sitemap(): Promise<MetadataRouteSitemapItem[]> {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${BASE_URL}/privacy-policy.html`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
   ];
 
   // Dynamic products & categories routes fetched from Supabase / REST API

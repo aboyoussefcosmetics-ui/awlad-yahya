@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | سياسة الخصوصية — Yahia Sons (مصنع أولاد يحيى)</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Official Privacy Policy and User Data Deletion instructions for Yahia Sons (مصنع ومؤسسة أولاد يحيى) CRM system integrated with Meta Platforms (Facebook Messenger).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://awlad-yahya.vercel.app/privacy-policy.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy | سياسة الخصوصية — Yahia Sons (أولاد يحيى)">
+  <meta property="og:description" content="How Yahia Sons collects, uses, stores, and protects information obtained via Facebook Messenger and our CRM system, plus user data deletion instructions.">
+  <meta property="og:url" content="https://awlad-yahya.vercel.app/privacy-policy.html">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <!-- Google Fonts: Cairo & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy Policy - Yahia Sons",
+      "alternateName": "سياسة الخصوصية - مصنع ومؤسسة أولاد يحيى",
+      "url": "https://awlad-yahya.vercel.app/privacy-policy.html",
+      "dateModified": "2026-12-01",
+      "inLanguage": ["en", "ar"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Yahia Sons (مصنع ومؤسسة أولاد يحيى)",
+        "url": "https://awlad-yahya.vercel.app/",
+        "email": "abdoyahya2020@gmail.com",
+        "telephone": "+201008355616",
+        "sameAs": [
+          "https://www.facebook.com/YahiaSonsCosmetics"
+        ]
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #0d0d0d;
+      --bg-card: #161616;
+      --bg-surface: #1e1e1e;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(197, 160, 89, 0.38);
+      --accent-gold: #c5a059;
+      --accent-gold-light: #e2c27b;
+      --text-main: #f3f3f3;
+      --text-muted: #b8b8b8;
+      --text-dim: #8a8a8a;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Montserrat', 'Cairo', system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .policy-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 13, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .policy-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-link img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .nav-pill.arabic-pill {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .nav-pill.home-pill {
+      background: linear-gradient(135deg, #d4af65, #b48a3e);
+      color: #111111;
+      border-color: transparent;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+    }
+
+    .nav-pill.home-pill:hover {
+      background: linear-gradient(135deg, #e5c37a, #c5a059);
+      color: #111111;
+    }
+
+    /* Main Container */
+    .policy-main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .policy-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    .policy-card.arabic-section {
+      font-family: 'Cairo', sans-serif;
+      text-align: right;
+    }
+
+    .policy-title-group {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+
+    .policy-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-gold-light);
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 12px;
+    }
+
+    .policy-card h1,
+    .policy-card .policy-main-heading {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .policy-updated {
+      font-size: 0.92rem;
+      color: var(--accent-gold-light);
+      font-weight: 600;
+    }
+
+    .policy-section {
+      margin-bottom: 26px;
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .policy-section p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-list {
+      list-style: none;
+      margin: 12px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-inline-start: 22px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .policy-list li::before {
+      content: '•';
+      position: absolute;
+      inset-inline-start: 4px;
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+
+    .policy-list li strong {
+      color: var(--text-main);
+    }
+
+    .contact-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 16px 0;
+    }
+
+    .contact-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-box li {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contact-box a {
+      color: var(--accent-gold-light);
+      text-decoration: none;
+      word-break: break-word;
+      border-bottom: 1px dashed rgba(226, 194, 123, 0.45);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-box a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* Footer */
+    .policy-footer {
+      border-top: 1px solid var(--border-color);
+      background: #0a0a0a;
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .policy-footer a {
+      color: var(--accent-gold-light);
+      text-decoration: none;
+    }
+
+    .policy-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .policy-card {
+        padding: 26px 20px;
+      }
+
+      .policy-card h1,
+      .policy-card .policy-main-heading {
+        font-size: 1.55rem;
+      }
+
+      .policy-section h2 {
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="policy-header">
+    <div class="policy-header-inner">
+      <a href="index.html" class="brand-link" aria-label="Yahia Sons Home">
+        <img src="assets/images/logo.svg" alt="Yahia Sons Logo" width="40" height="40">
+        <div class="brand-text">
+          <strong>Yahia Sons</strong>
+          <span>مصنع ومؤسسة أولاد يحيى</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="Policy Navigation">
+        <a href="#privacy-en" class="nav-pill">English</a>
+        <a href="#privacy-ar" class="nav-pill arabic-pill">العربية</a>
+        <a href="index.html" class="nav-pill home-pill">العودة للموقع</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="policy-main">
+
+    <!-- =======================================================================
+         ENGLISH VERSION
+         ======================================================================= -->
+    <article id="privacy-en" class="policy-card" lang="en" dir="ltr">
+      <header class="policy-title-group">
+        <span class="policy-badge">Official Legal Document</span>
+        <h1>Privacy Policy</h1>
+        <p class="policy-updated">Last Updated: December 2026</p>
+      </header>
+
+      <section class="policy-section">
+        <h2>1. Introduction</h2>
+        <p>
+          Yahia Sons (<span lang="ar" dir="rtl">مصنع ومؤسسة أولاد يحيى</span>) ("we," "our," or "us") operates a Customer Relationship Management (CRM) system integrated with Meta platforms (Facebook Messenger) to manage customer inquiries, orders, and support communications. This Privacy Policy explains how we collect, use, store, and protect information obtained when you communicate with our official Facebook Page.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>2. Information We Collect</h2>
+        <p>
+          When you send a message to our Facebook Page or interact with us through Facebook Messenger, we may receive and process the following information via the official Meta Graph API:
+        </p>
+        <ul class="policy-list">
+          <li>
+            <strong>Profile Information:</strong> Your public Facebook name, profile picture, and Page-Scoped User ID (PSID).
+          </li>
+          <li>
+            <strong>Message Content:</strong> Text messages, attachments, and inquiry details you send to our Page, as well as timestamps and conversation history necessary to respond to your requests.
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>3. How We Use Your Information</h2>
+        <p>
+          We use the collected information strictly for legitimate business and customer service purposes, including:
+        </p>
+        <ul class="policy-list">
+          <li>Responding to your product inquiries, price requests, and customer support questions.</li>
+          <li>Processing, coordinating, and following up on your orders and deliveries.</li>
+          <li>Organizing customer conversations internally for our sales and support team within our CRM system.</li>
+        </ul>
+        <p>
+          We do not sell, rent, or trade your personal data or message history to third parties.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>4. Data Storage and Security</h2>
+        <p>
+          Your conversation data is stored securely in our private cloud database with restricted administrative access. We implement appropriate technical and organizational measures to protect your information against unauthorized access, alteration, or disclosure.
+        </p>
+      </section>
+
+      <section id="data-deletion" class="policy-section">
+        <h2>5. Data Retention and User Data Deletion Requests</h2>
+        <p>
+          We retain customer conversation records only as long as necessary to fulfill your inquiries, provide after-sales support, or comply with applicable legal obligations.
+        </p>
+        <p>
+          You have the right to request access to or deletion of your personal data and conversation history stored in our system at any time. To request data deletion, please contact us via:
+        </p>
+        <div class="contact-box">
+          <ul>
+            <li>
+              <strong>Phone / WhatsApp:</strong>
+              <a href="https://wa.me/201008355616" target="_blank" rel="noopener" dir="ltr">+20 100 835 5616</a>
+            </li>
+            <li>
+              <strong>Facebook Page:</strong>
+              <a href="https://www.facebook.com/YahiaSonsCosmetics" target="_blank" rel="noopener">https://www.facebook.com/YahiaSonsCosmetics</a>
+            </li>
+            <li>
+              <strong>Email:</strong>
+              <a href="mailto:abdoyahya2020@gmail.com">abdoyahya2020@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+        <p>
+          Upon receiving your request, we will verify your identity and permanently delete your conversation data from our CRM records within 7 business days.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>6. Third-Party Services (Meta Platforms)</h2>
+        <p>
+          Our messaging integration operates through Meta Platforms, Inc. Your interactions on Facebook Messenger are also governed by Meta’s own Privacy Policy.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>7. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Any updates will be posted on this page with an updated revision date.
+        </p>
+      </section>
+    </article>
+
+    <!-- =======================================================================
+         ARABIC VERSION
+         ======================================================================= -->
+    <article id="privacy-ar" class="policy-card arabic-section" lang="ar" dir="rtl">
+      <header class="policy-title-group">
+        <span class="policy-badge">النسخة العربية الرسمية</span>
+        <h2 class="policy-main-heading">سياسة الخصوصية</h2>
+        <p class="policy-updated">آخر تحديث: ديسمبر 2026</p>
+      </header>
+
+      <section class="policy-section">
+        <h2>1. مقدمة</h2>
+        <p>
+          تُشغّل أولاد يحيى (Yahia Sons) نظام إدارة علاقات العملاء (CRM) المرتبط بمنصات Meta (فيسبوك ماسنجر) بهدف تنظيم استفسارات العملاء وطلباتهم وتقديم الدعم الفني وخدمة ما بعد البيع. توضح هذه السياسة كيفية جمع واستخدام وحماية البيانات الناتجة عن تواصلك مع صفحتنا الرسمية على فيسبوك.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>2. البيانات التي نجمعها</h2>
+        <p>
+          عند مراسلتك لصفحتنا عبر فيسبوك ماسنجر، قد نستقبل ونعالج البيانات التالية عبر واجهة برمجة التطبيقات الرسمية لـ Meta:
+        </p>
+        <ul class="policy-list">
+          <li>
+            <strong>بيانات الملف الشخصي الأساسية:</strong> الاسم الظاهر على فيسبوك، صورة الملف الشخصي، ومعرّف المستخدم الخاص بالصفحة (PSID).
+          </li>
+          <li>
+            <strong>محتوى المحادثات:</strong> الرسائل النصية والمرفقات وتفاصيل الاستفسارات والطلبات التي ترسلها إلى الصفحة، بالإضافة إلى توقيت الرسائل وسجل المحادثة اللازم للرد عليك.
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>3. كيفية استخدام البيانات</h2>
+        <p>
+          نستخدم هذه البيانات حصريًا لأغراض خدمة العملاء وإدارة المبيعات، وتشمل:
+        </p>
+        <ul class="policy-list">
+          <li>الرد على استفسارات الأسعار والمواصفات وتقديم الدعم الفني.</li>
+          <li>تسجيل ومتابعة طلبات الشراء والشحن والتنسيق معك.</li>
+          <li>تنظيم المحادثات داخليًا لفريق المبيعات وخدمة العملاء داخل نظام الـ CRM الخاص بنا.</li>
+        </ul>
+        <p>
+          نحن لا نقوم ببيع أو تأجير أو مشاركة بياناتك الشخصية أو محتوى محادثاتك مع أي أطراف خارجية لأغراض تسويقية.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>4. تخزين البيانات وأمانها</h2>
+        <p>
+          يتم حفظ بيانات المحادثات في قاعدة بيانات سحابية مؤمّنة بصلاحيات وصول مقيدة تقتصر على الإدارة وفريق العمل المختص فقط، مع تطبيق إجراءات حماية تقنية لمنع الوصول غير المصرح به.
+        </p>
+      </section>
+
+      <section id="data-deletion-ar" class="policy-section">
+        <h2>5. الاحتفاظ بالبيانات وطلب حذفها</h2>
+        <p>
+          نحتفظ بسجل المحادثات فقط للمدة اللازمة لإتمام خدمتك ومتابعة طلباتك. يحق لك في أي وقت طلب الاطلاع على بياناتك أو حذف سجل محادثاتك نهائيًا من نظامنا عبر التواصل معنا من خلال:
+        </p>
+        <div class="contact-box">
+          <ul>
+            <li>
+              <strong>الهاتف / واتساب:</strong>
+              <a href="https://wa.me/201008355616" target="_blank" rel="noopener" dir="ltr">+201008355616</a>
+            </li>
+            <li>
+              <strong>صفحة فيسبوك:</strong>
+              <a href="https://www.facebook.com/YahiaSonsCosmetics" target="_blank" rel="noopener" dir="ltr">https://www.facebook.com/YahiaSonsCosmetics</a>
+            </li>
+            <li>
+              <strong>البريد الإلكتروني:</strong>
+              <a href="mailto:abdoyahya2020@gmail.com" dir="ltr">abdoyahya2020@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+        <p>
+          وسيتم تنفيذ طلب الحذف من قاعدة بيانات الـ CRM خلال 7 أيام عمل من التحقق من الطلب.
+        </p>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="policy-footer" dir="rtl">
+    &copy; 2026 مصنع ومؤسسة أولاد يحيى (Yahia Sons). جميع الحقوق محفوظة. · <a href="index.html">الصفحة الرئيسية</a>
+  </footer>
+
+</body>
+</html>

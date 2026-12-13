@@ -16,6 +16,14 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Privacy Policy Page -->
+  <url>
+    <loc>https://awladyahya.com/privacy-policy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
   <!-- Category: كراسي حلاقة وكوافير -->
   <url>
     <loc>https://awladyahya.com/#category/BC</loc>
